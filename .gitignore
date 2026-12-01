@@ -1,0 +1,5 @@
+build/
+*.class
+*.png
+*.dot
+node_modules/
