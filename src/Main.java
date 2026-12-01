@@ -8,6 +8,10 @@ public class Main {
         if (stage.equals("2")) { System.out.println(source.dependencies(c.name(), c.version())); return; }
         Graph graph = new Graph(source, c.filter());
         graph.build(new Graph.Node(c.name(), c.version()));
-        System.out.println(graph.edges);
+        if (stage.equals("4")) {
+            Order order = new Order(graph);
+            System.out.println(order.calculate());
+            if (order.cyclic) System.out.println("Cycle: no strict topological order");
+        } else System.out.println(graph.edges);
     }
 }
