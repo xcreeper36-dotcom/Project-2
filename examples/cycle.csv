@@ -1,0 +1,6 @@
+package,A
+repository,examples/cycle.txt
+test,true
+version,1.0.0
+output,build/cycle.png
+filter,
