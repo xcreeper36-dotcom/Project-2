@@ -12,6 +12,8 @@ public class Main {
             Order order = new Order(graph);
             System.out.println(order.calculate());
             if (order.cyclic) System.out.println("Cycle: no strict topological order");
-        } else System.out.println(graph.edges);
+        } else if (stage.equals("5")) Visualize.render(graph, c.output());
+        else if (stage.equals("3")) System.out.println(graph.edges);
+        else throw new IllegalArgumentException("Stage must be 1..5");
     }
 }
