@@ -73,6 +73,18 @@ void testCycleOrder() {
     require(result.error.find("Cycle") != std::string::npos, "Cycle was not reported");
 }
 
+void testVisualizations() {
+    const std::string pngSignature = "\x89PNG\r\n\x1a\n";
+    for (const auto* name : {"chain", "diamond", "cycle"}) {
+        const auto base = std::string("build/") + name;
+        std::filesystem::remove(base + ".png");
+        std::filesystem::remove(base + ".dot");
+        succeeded(graph(name, "5"));
+        require(load(base + ".png").starts_with(pngSignature), "Invalid PNG");
+        require(load(base + ".dot").find("digraph dependencies") != std::string::npos, "Missing DOT");
+    }
+}
+
 }
 
 int main() {
@@ -85,6 +97,7 @@ int main() {
         testing::run(testCycleGraph, "cycle and filter");
         testing::run(testOrder, "order");
         testing::run(testCycleOrder, "cycle rejection");
+        testing::run(testVisualizations, "DOT and PNG");
         return EXIT_SUCCESS;
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << '\n';

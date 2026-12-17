@@ -1,6 +1,7 @@
 #include "Application.hpp"
 #include "Config.hpp"
 #include "Order.hpp"
+#include "Visualize.hpp"
 #include <cstdlib>
 #include <iostream>
 #include <stdexcept>
@@ -16,6 +17,7 @@ int application(int argc, char** argv) {
                 std::cout << name << "@" << version << '\n';
         } else if (stage == "3") Graph(config).print();
         else if (stage == "4") printOrder(Graph(config));
+        else if (stage == "5") visualize(Graph(config), config.get("output"));
         else throw std::runtime_error("Unsupported stage");
         return EXIT_SUCCESS;
     } catch (const std::exception& e) {
