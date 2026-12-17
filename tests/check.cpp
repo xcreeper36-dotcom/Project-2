@@ -56,6 +56,23 @@ void testCycleGraph() {
     require(filteredGraph.output.find("B@1.0.0") == std::string::npos, "Filter not applied");
 }
 
+void testOrder() {
+    const auto result = graph("diamond", "4");
+    succeeded(result);
+    contains(result, "D@1.0.0");
+    contains(result, "A@1.0.0");
+    require(result.output.find("D@1.0.0") < result.output.find("A@1.0.0"), "Dependency order is wrong");
+    const auto chain = graph("chain", "4");
+    succeeded(chain);
+    require(chain.output == "C@1.0.0\nB@1.0.0\nA@1.0.0\n", "Chain order is wrong");
+}
+
+void testCycleOrder() {
+    const auto result = graph("cycle", "4");
+    failed(result);
+    require(result.error.find("Cycle") != std::string::npos, "Cycle was not reported");
+}
+
 }
 
 int main() {
@@ -66,6 +83,8 @@ int main() {
         testing::run(testDependencies, "direct dependencies");
         testing::run(testGraph, "graph");
         testing::run(testCycleGraph, "cycle and filter");
+        testing::run(testOrder, "order");
+        testing::run(testCycleOrder, "cycle rejection");
         return EXIT_SUCCESS;
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << '\n';
