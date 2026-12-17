@@ -1,0 +1,6 @@
+package,is-number
+repository,https://registry.npmjs.org
+test,false
+version,7.0.0
+output,build/npm.png
+filter,

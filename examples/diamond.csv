@@ -1,0 +1,6 @@
+package,A
+repository,examples/diamond.txt
+test,true
+version,1.0.0
+output,build/diamond.png
+filter,
