@@ -33,6 +33,29 @@ void testDependencies() {
     contains(chain, "B@1.0.0");
 }
 
+void testGraph() {
+    const auto result = graph("diamond", "3");
+    succeeded(result);
+    contains(result, "A@1.0.0: B@1.0.0 C@1.0.0");
+    contains(result, "B@1.0.0: D@1.0.0");
+    contains(result, "C@1.0.0: D@1.0.0");
+    contains(result, "D@1.0.0:");
+}
+
+void testCycleGraph() {
+    const auto result = graph("cycle", "3");
+    succeeded(result);
+    contains(result, "C@1.0.0: A@1.0.0");
+    const auto filtered = load("examples/diamond.csv", std::ios::in) + " ";
+    const auto pos = filtered.find("filter,");
+    require(pos != std::string::npos, "Missing filter");
+    auto config = filtered.substr(0, pos) + "filter,B\n";
+    save(folder / "filtered.csv", config);
+    const auto filteredGraph = launch({(folder / "filtered.csv").generic_string(), "3"});
+    succeeded(filteredGraph);
+    require(filteredGraph.output.find("B@1.0.0") == std::string::npos, "Filter not applied");
+}
+
 }
 
 int main() {
@@ -41,6 +64,8 @@ int main() {
         testing::run(testConfig, "config");
         testing::run(testInvalidConfig, "invalid config");
         testing::run(testDependencies, "direct dependencies");
+        testing::run(testGraph, "graph");
+        testing::run(testCycleGraph, "cycle and filter");
         return EXIT_SUCCESS;
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << '\n';

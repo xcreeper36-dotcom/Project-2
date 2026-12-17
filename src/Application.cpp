@@ -1,6 +1,6 @@
 #include "Application.hpp"
 #include "Config.hpp"
-#include "DependencyFetcher.hpp"
+#include "DependencyGraph.hpp"
 #include <cstdlib>
 #include <iostream>
 #include <stdexcept>
@@ -14,7 +14,8 @@ int application(int argc, char** argv) {
         else if (stage == "2") {
             for (const auto& [name, version] : dependencies(config, config.get("package"), config.get("version")))
                 std::cout << name << "@" << version << '\n';
-        } else throw std::runtime_error("Unsupported stage");
+        } else if (stage == "3") Graph(config).print();
+        else throw std::runtime_error("Unsupported stage");
         return EXIT_SUCCESS;
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
