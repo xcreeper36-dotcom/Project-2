@@ -22,6 +22,17 @@ void testInvalidConfig() {
     failed(launch({}));
 }
 
+void testDependencies() {
+    const auto result = graph("diamond", "2");
+    succeeded(result);
+    contains(result, "B@1.0.0");
+    contains(result, "C@1.0.0");
+    require(result.output.find("D@1.0.0") == std::string::npos, "Not a direct dependency");
+    const auto chain = graph("chain", "2");
+    succeeded(chain);
+    contains(chain, "B@1.0.0");
+}
+
 }
 
 int main() {
@@ -29,6 +40,7 @@ int main() {
         std::filesystem::create_directories(testing::folder);
         testing::run(testConfig, "config");
         testing::run(testInvalidConfig, "invalid config");
+        testing::run(testDependencies, "direct dependencies");
         return EXIT_SUCCESS;
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << '\n';

@@ -1,5 +1,6 @@
 #include "Application.hpp"
 #include "Config.hpp"
+#include "DependencyFetcher.hpp"
 #include <cstdlib>
 #include <iostream>
 #include <stdexcept>
@@ -10,7 +11,10 @@ int application(int argc, char** argv) {
         auto config = Config::read(argv[1]);
         Text stage = argv[2];
         if (stage == "1") config.print();
-        else throw std::runtime_error("Unsupported stage");
+        else if (stage == "2") {
+            for (const auto& [name, version] : dependencies(config, config.get("package"), config.get("version")))
+                std::cout << name << "@" << version << '\n';
+        } else throw std::runtime_error("Unsupported stage");
         return EXIT_SUCCESS;
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';

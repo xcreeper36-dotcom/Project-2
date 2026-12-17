@@ -1,6 +1,6 @@
-# Практическая работа № 2 — вариант 23, этап 1
+# Практическая работа № 2 — вариант 23, этап 2
 
 C++20, программа и тесты написаны на C++.
-Запуск: `run.bat examples/diamond.csv 1` или `./run.sh examples/diamond.csv 1`.
+Запуск: `run.bat examples/diamond.csv 2` или `./run.sh examples/diamond.csv 2`.
 Тесты: `test.bat` или `make test`. CMake доступен как альтернативная сборка.
 Для настоящего реестра npm нужен curl; локальные примеры не требуют интернета.
